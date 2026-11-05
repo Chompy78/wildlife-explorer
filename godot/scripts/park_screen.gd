@@ -50,7 +50,27 @@ func _dock_visible(key: String, show: bool) -> void:
 		_dock_buttons[key][0].visible = show
 
 
+func _build_travel_list() -> void:
+	## Big buttons for every place, always visible above the map, so travelling never depends on finding a pin.
+	var save: Dictionary = Save.data
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 12)
+	flow.add_theme_constant_override("v_separation", 12)
+	for loc in GameLogic.visible_park_locations(save):
+		var hidden: bool = loc["status"] == "hidden"
+		var icon: String = "🔒" if hidden and not GameLogic.sees_locked_preview(save["selectedRole"]) else loc["icon"]
+		var active: bool = loc["name"] == save["currentLocation"]
+		var b := UI.button("%s %s" % [icon, loc["name"]], "active" if active else "card", func(): _go(loc["name"]))
+		b.autowrap_mode = TextServer.AUTOWRAP_OFF
+		b.custom_minimum_size = Vector2(0, 84)
+		b.add_theme_font_size_override("font_size", 24)
+		b.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+		flow.add_child(b)
+	content.add_child(flow)
+
+
 func _build_map() -> void:
+	_build_travel_list()
 	_map = Control.new()
 	_map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_map.custom_minimum_size = Vector2(0, 900)

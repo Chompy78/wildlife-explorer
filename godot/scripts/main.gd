@@ -7,7 +7,15 @@ var current: Control
 func _ready() -> void:
 	theme = UI.make_theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	get_viewport().size_changed.connect(_refit)
 	show_start()
+
+
+func _refit() -> void:
+	## Keep the root and the current screen filling the window if it changes size (phones report their real size late).
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if current and is_instance_valid(current):
+		current.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 func _swap(screen: Control, ambient := "") -> void:
