@@ -107,7 +107,11 @@ func _memory() -> void:
 				else:
 					st["busy"] = true
 					var token := _game_token
+					if not is_inside_tree():
+						return
 					await get_tree().create_timer(0.8).timeout
+					if not is_instance_valid(self) or not is_inside_tree():
+						return
 					if token != _game_token:
 						return
 					open.clear()
@@ -140,6 +144,7 @@ func _choice(title: String, build_round: Callable, show_emoji: bool) -> void:
 		var state := {"solved": false}
 		for choice in round["choices"]:
 			var b := UI.button(str(choice), "card")
+			b.custom_minimum_size = Vector2(0, 76)
 			b.pressed.connect(func():
 				if state["solved"]:
 					return
@@ -230,7 +235,7 @@ func _count() -> void:
 		var row := UI.flow(12)
 		for n in round["choices"]:
 			var b := UI.button(str(n), "card")
-			b.custom_minimum_size = Vector2(150, 80)
+			b.custom_minimum_size = Vector2(150, 96)
 			b.pressed.connect(func():
 				if state["solved"]:
 					return
@@ -283,17 +288,25 @@ func _pattern() -> void:
 		for b in buttons:
 			b.disabled = true
 		info.text = "Pattern length: %d" % st["seq"].size()
+		if not is_inside_tree():
+			return
 		await get_tree().create_timer(0.6).timeout
+		if not is_instance_valid(self) or not is_inside_tree():
+			return
 		for i in st["seq"]:
 			if token != _game_token:
 				return
 			light.call(i, true)
 			Sfx.shutter()
 			await get_tree().create_timer(0.45).timeout
+			if not is_instance_valid(self) or not is_inside_tree():
+				return
 			if token != _game_token:
 				return
 			light.call(i, false)
 			await get_tree().create_timer(0.25).timeout
+			if not is_instance_valid(self) or not is_inside_tree():
+				return
 		if token != _game_token:
 			return
 		st["playing"] = true

@@ -8,6 +8,7 @@ var spot_width := 0.2
 
 func _init() -> void:
 	custom_minimum_size = Vector2(0, 34)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 

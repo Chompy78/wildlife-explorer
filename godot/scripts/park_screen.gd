@@ -114,6 +114,8 @@ func _after_change() -> void:
 	var unlocked: bool = Save.data["wildCamperUnlocked"]
 	if not _prev_unlocked and unlocked:
 		Overlays.celebration(self, func():
+			if not is_instance_valid(self):
+				return
 			if not Save.data["achievements"].has("tutorial-park-ranger"):
 				Overlays.biome_quiz(self, func(): Save.apply(GameLogic.unlock_achievement(Save.data, "tutorial-park-ranger"))))
 	_prev_unlocked = unlocked
@@ -126,6 +128,8 @@ func open_camera() -> void:
 	m["body"].add_child(panel)
 	panel.setup(animals_here(), m["overlay"])
 	panel.photographed.connect(func(id: String, great: bool):
+		if not is_instance_valid(self) or not is_instance_valid(panel):
+			return
 		handle_photo(id, great, func(s, a): return GameLogic.photograph_in_park(s, a))
 		panel.refresh()
 		_after_change())

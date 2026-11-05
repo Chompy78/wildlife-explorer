@@ -71,6 +71,8 @@ static func habitat_quiz(host: Control, animal: Dictionary) -> void:
 		if not d["quizEligible"]:
 			continue
 		grid.add_child(UI.button("%s %s" % [d["icon"], d["name"]], "card", func():
+			if not is_instance_valid(grid) or not is_instance_valid(body):
+				return
 			grid.queue_free()
 			var ok: bool = d["id"] == info["correctHabitatId"]
 			var text := ("Great work! %s naturally lives in the %s. " % [animal["name"], correct["name"]]) if ok \
@@ -176,6 +178,8 @@ static func journal(host: Control) -> void:
 	var body: VBoxContainer = m["body"]
 	var show_biomes: Callable
 	show_biomes = func():
+		if not is_instance_valid(body):
+			return
 		for c in body.get_children():
 			c.queue_free()
 		var save: Dictionary = Save.data
@@ -199,7 +203,7 @@ static func _journal_list(m: Dictionary, back: Callable, title: String, list: Ar
 	var body: VBoxContainer = m["body"]
 	for c in body.get_children():
 		c.queue_free()
-	body.add_child(UI.button("← Back to biomes", "secondary", back))
+	body.add_child(UI.button("← Back to biomes", "secondary", func(): back.call_deferred()))
 	body.add_child(UI.heading(title, 38))
 	var save: Dictionary = Save.data
 	for animal in list:
@@ -246,7 +250,7 @@ static func _journal_rewards(m: Dictionary, back: Callable) -> void:
 	for c in body.get_children():
 		c.queue_free()
 	var save: Dictionary = Save.data
-	body.add_child(UI.button("← Back to biomes", "secondary", back))
+	body.add_child(UI.button("← Back to biomes", "secondary", func(): back.call_deferred()))
 	body.add_child(UI.heading("Places and Rewards", 38))
 	body.add_child(_special("🌺" if save["whisperGroveDiscovered"] else "🔒", "Whisper Grove", save["whisperGroveDiscovered"], \
 		"Discovered - a peaceful hidden natural area." if save["whisperGroveDiscovered"] else "Hidden. Help animals and explore the Strange Old Tree area."))

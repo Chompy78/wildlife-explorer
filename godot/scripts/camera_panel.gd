@@ -60,12 +60,12 @@ func _build_controls() -> void:
 	var picker := UI.flow(10)
 	for id in MOODS:
 		var b := UI.button("%s %s" % [MOODS[id]["icon"], MOODS[id]["label"]], "secondary", func(): _set_mood(id))
-		b.custom_minimum_size = Vector2(0, 56)
+		b.custom_minimum_size = Vector2(0, 76)
 		b.add_theme_font_size_override("font_size", 24)
 		_mood_buttons[id] = b
 		picker.add_child(b)
 	var snd := SoundToggle.new()
-	snd.custom_minimum_size = Vector2(0, 56)
+	snd.custom_minimum_size = Vector2(0, 76)
 	picker.add_child(snd)
 	_col.add_child(picker)
 	_mood_desc = UI.muted(MOODS["day"]["desc"], 22)
@@ -78,7 +78,7 @@ func _build_controls() -> void:
 	for id in ShotRating.ZOOM_LEVELS:
 		var z: Dictionary = ShotRating.ZOOMS[id]
 		var b := UI.button("%s %s" % [z["icon"], z["label"]], "secondary", func(): _set_zoom(id))
-		b.custom_minimum_size = Vector2(0, 56)
+		b.custom_minimum_size = Vector2(0, 76)
 		b.add_theme_font_size_override("font_size", 24)
 		_zoom_buttons[id] = b
 		zooms.add_child(b)
@@ -168,6 +168,8 @@ func _make_target(animal: Dictionary, save: Dictionary, total: int) -> Control:
 	var title := "%s — collection complete" % animal["name"] if complete else ("Retake %s" % animal["name"] if photographed else "Photograph %s" % animal["name"])
 	var shutter := UI.button(title, "gold", func(): _tap(id))
 	shutter.disabled = complete
+	shutter.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	shutter.custom_minimum_size = Vector2(0, 96)
 	col.add_child(shutter)
 	var info := {"button": shutter, "cycle": cycle, "max_width": max_width, "species": species_count, "total": total, "complete": complete, "great_label": null, "track": null, "on_ms": 0.0}
 	var width := ShotRating.sweet_spot_width(max_width, species_count, total)
@@ -220,6 +222,8 @@ func _process(_delta: float) -> void:
 
 
 func _tap(id: String) -> void:
+	if not _targets.has(id):
+		return
 	var t: Dictionary = _targets[id]
 	var great := _is_great_now(id)
 	var rating := "great" if great else "nice"

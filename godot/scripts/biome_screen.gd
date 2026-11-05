@@ -63,6 +63,8 @@ func open_camera() -> void:
 	m["body"].add_child(panel)
 	panel.setup(animals_here(), m["overlay"])
 	panel.photographed.connect(func(id: String, great: bool):
+		if not is_instance_valid(self) or not is_instance_valid(panel):
+			return
 		handle_photo(id, great, func(s, a): return GameLogic.photograph_in_biome(s, biome_id, a))
 		panel.refresh())
 

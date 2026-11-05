@@ -11,11 +11,12 @@ func _ready() -> void:
 
 
 func _swap(screen: Control, ambient := "") -> void:
-	if current and is_instance_valid(current):
-		current.queue_free()
+	var old: Control = current if (current and is_instance_valid(current)) else null
 	current = screen
 	screen.set("main", self)
 	add_child(screen)
+	if old:
+		old.queue_free()
 	Sfx.set_ambient(ambient)
 
 

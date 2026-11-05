@@ -8,6 +8,14 @@ const RATE := 22050
 const SETTINGS_PATH := "user://settings.cfg"
 
 # Same recipes as the web game's src/audio/sound.ts.
+const EFFECTS := {
+	"shutter": [[1800.0, 0.0, 0.05, 0.04, true], [900.0, 0.06, 0.07, 0.04, true]],
+	"great": [[660.0, 0.1, 0.25, 0.12, false], [880.0, 0.2, 0.25, 0.12, false], [1320.0, 0.3, 0.45, 0.12, false]],
+	"new_photo": [[523.0, 0.0, 0.3, 0.12, false], [659.0, 0.12, 0.3, 0.12, false], [784.0, 0.24, 0.5, 0.12, false]],
+	"correct": [[784.0, 0.0, 0.2, 0.1, false], [1047.0, 0.1, 0.3, 0.1, false]],
+}
+const AMBIENT_RATE := 8000
+
 const AMBIENT := {
 	"park": ["lowpass", 700.0, 0.4, 0.035, 0.12],
 	"forest": ["bandpass", 1400.0, 0.6, 0.03, 0.18],
@@ -27,7 +35,9 @@ const AMBIENT := {
 }
 
 var muted := false
-var _effects := {}
+var _effects := {}  # lazily built, cached
+var _build_thread: Thread
+var _building := ""
 var _ambient_cache := {}
 var _ambient_player: AudioStreamPlayer
 var _wanted_ambient := ""
@@ -45,10 +55,6 @@ func _ready() -> void:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
 		_fx_players.append(p)
-	_effects["shutter"] = _tones([[1800.0, 0.0, 0.05, 0.04, true], [900.0, 0.06, 0.07, 0.04, true]])
-	_effects["great"] = _tones([[660.0, 0.1, 0.25, 0.12, false], [880.0, 0.2, 0.25, 0.12, false], [1320.0, 0.3, 0.45, 0.12, false]])
-	_effects["new_photo"] = _tones([[523.0, 0.0, 0.3, 0.12, false], [659.0, 0.12, 0.3, 0.12, false], [784.0, 0.24, 0.5, 0.12, false]])
-	_effects["correct"] = _tones([[784.0, 0.0, 0.2, 0.1, false], [1047.0, 0.1, 0.3, 0.1, false]])
 
 
 func set_muted(value: bool) -> void:
@@ -63,14 +69,17 @@ func set_muted(value: bool) -> void:
 # --- effects -------------------------------------------------------------------------------------------------
 
 func play(effect: String) -> void:
-	if muted or not _effects.has(effect):
+	if muted or not EFFECTS.has(effect) or _fx_players.is_empty():
 		return
+	if not _effects.has(effect):
+		_effects[effect] = _tones(EFFECTS[effect])  # tiny (well under a second), built on first use
+	var stream: AudioStreamWAV = _effects[effect]
 	for p in _fx_players:
 		if not p.playing:
-			p.stream = _effects[effect]
+			p.stream = stream
 			p.play()
 			return
-	_fx_players[0].stream = _effects[effect]
+	_fx_players[0].stream = stream
 	_fx_players[0].play()
 
 
@@ -136,17 +145,43 @@ func _sync_ambient() -> void:
 		_ambient_player.stop()
 		_playing_ambient = ""
 	if _playing_ambient == "" and _wanted_ambient != "" and not muted and AMBIENT.has(_wanted_ambient):
-		_ambient_player.stream = _ambient_stream(_wanted_ambient)
-		_ambient_player.volume_db = -6.0
-		_ambient_player.play()
-		_playing_ambient = _wanted_ambient
+		if _ambient_cache.has(_wanted_ambient):
+			_ambient_player.stream = _ambient_cache[_wanted_ambient]
+			_ambient_player.volume_db = -6.0
+			_ambient_player.play()
+			_playing_ambient = _wanted_ambient
+		elif _build_thread == null:
+			_building = _wanted_ambient
+			_build_thread = Thread.new()
+			if _build_thread.start(_build_ambient.bind(_wanted_ambient)) != OK:
+				_build_thread = null
+				_building = ""  # silently skip
+
+
+## Runs on the worker thread; hands the result back on the main thread.
+func _build_ambient(kind: String) -> void:
+	var wav := _ambient_stream(kind)
+	_on_ambient_built.call_deferred(kind, wav)
+
+
+func _on_ambient_built(kind: String, wav: AudioStreamWAV) -> void:
+	if _build_thread != null:
+		_build_thread.wait_to_finish()
+		_build_thread = null
+	_building = ""
+	_ambient_cache[kind] = wav
+	_sync_ambient()  # starts it if still wanted, or kicks off a newer request
+
+
+func _exit_tree() -> void:
+	if _build_thread != null:
+		_build_thread.wait_to_finish()
+		_build_thread = null
 
 
 func _ambient_stream(kind: String) -> AudioStreamWAV:
-	if _ambient_cache.has(kind):
-		return _ambient_cache[kind]
 	var r: Array = AMBIENT[kind]
-	var rate := 11025
+	var rate := AMBIENT_RATE
 	var seconds := 8
 	var n := rate * seconds
 	var cycles := maxi(1, roundi(float(r[4]) * seconds))
@@ -185,6 +220,4 @@ func _ambient_stream(kind: String) -> AudioStreamWAV:
 		y1 = y
 		var swell := 1.0 + 0.5 * sin(TAU * cycles * float(i) / n)
 		buf[i] = y * level * swell
-	var wav := _to_wav(buf, rate, true)
-	_ambient_cache[kind] = wav
-	return wav
+	return _to_wav(buf, rate, true)
