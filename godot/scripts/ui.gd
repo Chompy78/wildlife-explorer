@@ -99,7 +99,7 @@ static func muted(text: String, size := 24) -> Label:
 static func button(text: String, kind := "primary", on_press := Callable()) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 72)
+	b.custom_minimum_size = Vector2(0, 76)
 	b.focus_mode = Control.FOCUS_ALL
 	b.add_theme_font_size_override("font_size", 28)
 	var bg := GREEN
@@ -353,7 +353,7 @@ static func modal(host: Control, title: String, eyebrow_text := "", on_close := 
 	titles.add_child(heading(title, 44))
 	head.add_child(titles)
 	var close_btn := button("Close", "secondary")
-	close_btn.custom_minimum_size = Vector2(150, 64)
+	close_btn.custom_minimum_size = Vector2(150, 76)
 	close_btn.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	head.add_child(close_btn)
 	col.add_child(head)

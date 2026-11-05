@@ -5,6 +5,7 @@
 > `docs/sessions/WILDLIFE_EXPLORER_SESSION_LOG_2026-07-20.md` and `MILESTONE_5_NOTES.md`, not
 > contemporaneous logging.
 
+- 2026-11-05 fix(godot): phone build round 3 — picture cache capped (40 pictures / 48 MB), save loading survives missing or damaged files and saves atomically, screens avoid the camera cutout and gesture bar, bigger buttons, keep-screen-on, and a random-tap stress test (godot/tests/monkey.tscn, 1,600+ taps clean)
 - 2026-11-05 fix(godot): more phone-crash hardening — sound built on first use and ambient beds on a background thread, callbacks skip freed screens, shutter fires on touch-down, larger camera and mini-game buttons, mini-game timers stop if the screen is left
 - 2026-11-05 fix(godot): phone taps and crashes — scroll tolerance so taps survive finger drift, larger park pins that fire on touch-down and stay on the map, no mipmaps and smaller default image size, lighter blur, guarded map resize (static audit; real crash log still needed)
 - **2026-10-28 · fix(ui): walkthrough of the remaining screens** — Opened the Park, Forest, Camper hub, photo

@@ -77,11 +77,28 @@ func photo_path(key: String) -> String:
 	return "animals/%s.jpg" % key
 
 
-func load_photo(key: String) -> Texture2D:
-	return load_asset(photo_path(key), 640)
+## `max_side` is optional; pass a smaller value (e.g. 256) for small icons to save memory.
+func load_photo(key: String, max_side := 640) -> Texture2D:
+	return load_asset(photo_path(key), max_side)
 
 
-var _texture_cache := {}
+const CACHE_MAX_ENTRIES := 40
+const CACHE_MAX_BYTES := 48 * 1024 * 1024
+var _texture_cache := {}  # key -> Texture2D; insertion order == least- to most-recently used
+var _texture_bytes := {}  # key -> estimated byte size
+var _cache_total_bytes := 0
+
+
+func _cache_put(key: String, tex: Texture2D, bytes: int) -> void:
+	_texture_cache[key] = tex
+	_texture_bytes[key] = bytes
+	_cache_total_bytes += bytes
+	# Evict oldest entries (never the one just added).
+	while _texture_cache.size() > 1 and (_texture_cache.size() > CACHE_MAX_ENTRIES or _cache_total_bytes > CACHE_MAX_BYTES):
+		var oldest = _texture_cache.keys()[0]
+		_texture_cache.erase(oldest)
+		_cache_total_bytes -= int(_texture_bytes.get(oldest, 0))
+		_texture_bytes.erase(oldest)
 
 
 ## Decodes one of the web game's images (stored raw as "<name>.dat") and caches it. Photos are shrunk to
@@ -89,20 +106,27 @@ var _texture_cache := {}
 func load_asset(rel_path: String, max_side := 720) -> Texture2D:
 	var cache_key := "%s@%d" % [rel_path, max_side]
 	if _texture_cache.has(cache_key):
-		return _texture_cache[cache_key]
+		var hit: Texture2D = _texture_cache[cache_key]
+		_texture_cache.erase(cache_key)  # re-insert to mark most recently used
+		_texture_cache[cache_key] = hit
+		return hit
 	var path := "res://assets/%s.dat" % rel_path
 	if not FileAccess.file_exists(path):
 		return null
 	var bytes := FileAccess.get_file_as_bytes(path)
 	var img := Image.new()
+	if bytes.is_empty():
+		return null
 	var err := img.load_png_from_buffer(bytes) if rel_path.ends_with(".png") else img.load_jpg_from_buffer(bytes)
-	if err != OK:
+	if err != OK or img.is_empty():
 		return null
 	if max_side > 0 and maxi(img.get_width(), img.get_height()) > max_side:
 		var k := float(max_side) / maxi(img.get_width(), img.get_height())
 		img.resize(int(img.get_width() * k), int(img.get_height() * k), Image.INTERPOLATE_BILINEAR)
 	var tex := ImageTexture.create_from_image(img)
-	_texture_cache[cache_key] = tex
+	if tex == null:
+		return null
+	_cache_put(cache_key, tex, img.get_width() * img.get_height() * 4)
 	return tex
 
 

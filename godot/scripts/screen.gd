@@ -10,6 +10,9 @@ var dock: HFlowContainer
 var _dock_buttons := {}
 var _root: VBoxContainer
 var _message_card: Control
+var _margin: MarginContainer
+var _base_top := 28
+var _base_bottom := 24
 
 
 func build(bg_key: String, eyebrow_text: String, title_text: String, header_buttons: Array = []) -> void:
@@ -22,6 +25,7 @@ func build(bg_key: String, eyebrow_text: String, title_text: String, header_butt
 	margin.add_theme_constant_override("margin_top", 28)
 	margin.add_theme_constant_override("margin_bottom", 24)
 	add_child(margin)
+	_margin = margin
 	_root = UI.vbox(16)
 	margin.add_child(_root)
 
@@ -34,7 +38,7 @@ func build(bg_key: String, eyebrow_text: String, title_text: String, header_butt
 	if header_buttons.size() > 0:
 		var row := UI.flow(12)
 		for b in header_buttons:
-			b.custom_minimum_size = Vector2(0, 64)
+			b.custom_minimum_size = Vector2(0, 76)
 			b.add_theme_font_size_override("font_size", 26)
 			row.add_child(b)
 		_root.add_child(row)
@@ -54,6 +58,29 @@ func build(bg_key: String, eyebrow_text: String, title_text: String, header_butt
 	dock.alignment = FlowContainer.ALIGNMENT_CENTER
 	dock.visible = false
 	_root.add_child(dock)
+	_apply_safe_area()
+	get_viewport().size_changed.connect(_apply_safe_area)
+
+
+## Pads the header and dock away from the status bar / camera cutout and the gesture bar (phones only).
+func _apply_safe_area() -> void:
+	if not is_instance_valid(self) or not is_instance_valid(_margin) or not is_inside_tree():
+		return
+	var top := 0.0
+	var bottom := 0.0
+	var win_size := Vector2(get_window().size)
+	var safe := Rect2(DisplayServer.get_display_safe_area())
+	if win_size.x > 0.0 and win_size.y > 0.0 and safe.size.x > 0.0 and safe.size.y > 0.0:
+		var vis := get_viewport().get_visible_rect().size
+		var sy := vis.y / win_size.y
+		top = maxf(0.0, safe.position.y) * sy
+		bottom = maxf(0.0, win_size.y - (safe.position.y + safe.size.y)) * sy
+		if top < 1.0:
+			top = 0.0
+		if bottom < 1.0:
+			bottom = 0.0
+	_margin.add_theme_constant_override("margin_top", _base_top + int(ceil(top)))
+	_margin.add_theme_constant_override("margin_bottom", _base_bottom + int(ceil(bottom)))
 
 
 func set_message(text: String) -> void:
@@ -64,7 +91,8 @@ func set_message(text: String) -> void:
 ## Adds a big round-ish dock button with an icon over a label. Returns the Button.
 func add_dock_button(key: String, icon: String, caption: String, on_press: Callable) -> Button:
 	var b := UI.button("%s\n%s" % [icon, caption], "primary", on_press)
-	b.custom_minimum_size = Vector2(150, 110)
+	# Wraps onto extra rows (HFlowContainer) so up to 8 buttons never overflow the 720px width.
+	b.custom_minimum_size = Vector2(150, 96)
 	b.add_theme_font_size_override("font_size", 24)
 	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dock.add_child(b)
