@@ -86,7 +86,7 @@ var _texture_cache := {}
 
 ## Decodes one of the web game's images (stored raw as "<name>.dat") and caches it. Photos are shrunk to
 ## `max_side` pixels to keep memory low on phones.
-func load_asset(rel_path: String, max_side := 0) -> Texture2D:
+func load_asset(rel_path: String, max_side := 720) -> Texture2D:
 	var cache_key := "%s@%d" % [rel_path, max_side]
 	if _texture_cache.has(cache_key):
 		return _texture_cache[cache_key]
@@ -101,7 +101,6 @@ func load_asset(rel_path: String, max_side := 0) -> Texture2D:
 	if max_side > 0 and maxi(img.get_width(), img.get_height()) > max_side:
 		var k := float(max_side) / maxi(img.get_width(), img.get_height())
 		img.resize(int(img.get_width() * k), int(img.get_height() * k), Image.INTERPOLATE_BILINEAR)
-	img.generate_mipmaps()
 	var tex := ImageTexture.create_from_image(img)
 	_texture_cache[cache_key] = tex
 	return tex

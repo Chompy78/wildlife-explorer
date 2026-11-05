@@ -5,6 +5,7 @@
 > `docs/sessions/WILDLIFE_EXPLORER_SESSION_LOG_2026-07-20.md` and `MILESTONE_5_NOTES.md`, not
 > contemporaneous logging.
 
+- 2026-11-05 fix(godot): phone taps and crashes — scroll tolerance so taps survive finger drift, larger park pins that fire on touch-down and stay on the map, no mipmaps and smaller default image size, lighter blur, guarded map resize (static audit; real crash log still needed)
 - **2026-10-28 · fix(ui): walkthrough of the remaining screens** — Opened the Park, Forest, Camper hub, photo
   reveal, Journal, destination planner and the other four mini games at phone width. Fixed: picked answers
   in the quiz-style mini games turned pale but kept white text (unreadable; now dark text); the Camper hub

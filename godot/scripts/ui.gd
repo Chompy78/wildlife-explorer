@@ -251,6 +251,7 @@ static func flow(sep := 12) -> HFlowContainer:
 static func scroll() -> ScrollContainer:
 	var s := ScrollContainer.new()
 	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	s.scroll_deadzone = 30  # a finger that drifts a little still counts as a tap, not a scroll
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	return s

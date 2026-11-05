@@ -54,31 +54,37 @@ func _build_map() -> void:
 	_map = Control.new()
 	_map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_map.custom_minimum_size = Vector2(0, 900)
-	_map.resized.connect(func(): _map.custom_minimum_size.y = _map.size.x * 1.5)
+	_map.resized.connect(func():
+		var want := _map.size.x * 1.5
+		if absf(_map.custom_minimum_size.y - want) > 1.0:
+			_map.custom_minimum_size.y = want)
 	content.add_child(_map)
 	var frame := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
 	sb.set_corner_radius_all(34)
 	frame.add_theme_stylebox_override("panel", sb)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var tex := Data.load_asset("tutorial-park/park-map.jpg", 1024)
+	var tex := Data.load_asset("tutorial-park/park-map.jpg", 720)
 	var img := UI.photo(tex)
 	img.stretch_mode = TextureRect.STRETCH_SCALE
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(img)
 	_map.add_child(frame)
 	var save: Dictionary = Save.data
 	for loc in GameLogic.visible_park_locations(save):
 		var coords: Dictionary = Data.park_map_coordinates[loc["name"]]
 		var top := float(str(coords["top"]).trim_suffix("%")) / 100.0
-		var left := float(str(coords["left"]).trim_suffix("%")) / 100.0
+		var left := clampf(float(str(coords["left"]).trim_suffix("%")) / 100.0, 0.2, 0.8)  # keep the pin fully on the map
 		var hidden: bool = loc["status"] == "hidden"
 		var active: bool = loc["name"] == save["currentLocation"]
 		var icon: String = "🔒" if hidden and not GameLogic.sees_locked_preview(save["selectedRole"]) else loc["icon"]
 		var pin := UI.button("%s %s" % [icon, loc["name"]], "active" if active else "card", func(): _go(loc["name"]))
 		pin.autowrap_mode = TextServer.AUTOWRAP_OFF
-		pin.custom_minimum_size = Vector2(0, 58)
-		pin.add_theme_font_size_override("font_size", 22)
+		pin.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS  # fire on touch-down, so drift can't cancel the tap
+		pin.custom_minimum_size = Vector2(0, 76)
+		pin.add_theme_font_size_override("font_size", 24)
 		pin.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		pin.anchor_left = left
 		pin.anchor_right = left
@@ -220,7 +226,7 @@ func open_progress() -> void:
 
 func open_about() -> void:
 	var m := UI.modal(self, "Explore the park", "Wildlife photography")
-	var tex := Data.load_asset("tutorial-park/park-direction.png", 900)
+	var tex := Data.load_asset("tutorial-park/park-direction.png", 720)
 	if tex:
 		var pic := UI.photo(tex, Vector2(0, 340))
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
