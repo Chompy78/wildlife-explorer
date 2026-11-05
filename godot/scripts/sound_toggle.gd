@@ -18,4 +18,4 @@ func _ready() -> void:
 
 
 func _refresh() -> void:
-	text = "%s Sound %s" % ["🔇" if Sfx.muted else "🔊", "off" if Sfx.muted else "on"]
+	text = "🔇 Off" if Sfx.muted else "🔊 On"

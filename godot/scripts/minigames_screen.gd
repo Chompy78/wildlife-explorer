@@ -55,6 +55,9 @@ func _panel(title: String) -> VBoxContainer:
 	card.add_child(col)
 	col.add_child(UI.heading(title, 42))
 	content.add_child(card)
+	var pad := Control.new()
+	pad.custom_minimum_size.y = 120
+	content.add_child(pad)
 	return col
 
 
