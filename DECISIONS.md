@@ -4,6 +4,13 @@
 > **Context → Options → Decision → Why → Status.** Newest at the TOP.
 > `CHANGELOG.md` records *what* changed; this records *why*.
 
+## D-2026-11-29-godot-private-for-now · The Godot version stays private
+
+**Status:** Active
+
+**Summary:** No online or public Godot build until John asks; private Windows and Android builds only. Full
+  record: `decisions/2026/D-2026-11-29-godot-private-for-now.md`.
+
 ## D-2026-10-28-godot-port · A Godot 4 version of the whole game, beside the web game
 
 **Status:** Active

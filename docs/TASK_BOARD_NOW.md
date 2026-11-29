@@ -235,6 +235,7 @@ Generate 30 Alien Planet photos (6 imaginary animals x 5) and wire them in, same
 
 ## Try the Godot web build in a browser and decide where to host it — TODO
 The Godot port has been checked with headless tests and rendered screenshots, but not run as a web build in a browser (it needs HTTPS) or on a touch device.
+**Hosting is on hold:** John does not want it online or public yet (D-2026-11-29-godot-private-for-now).
 **Effort:** medium · **Risk:** medium — hosting choice is the user's call, and the web build is about 85 MB (45 MB data + 39 MB engine).
 
 ```text
