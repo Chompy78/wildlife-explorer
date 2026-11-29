@@ -246,3 +246,18 @@ The Godot port has been checked with headless tests and rendered screenshots, bu
 
 **Done when:** the web build has been played on a real device, the user has chosen a hosting option, and `npm run check` and `npm run check:godot` pass.
 
+
+---
+
+## Tall phones: blank band under the Godot screens — TODO
+Scroll area in `godot/scripts/screen.gd` does not use the extra height on 1080x2400 screens.
+**Effort:** medium · **Risk:** low — layout only, but a quick fix pushed the dock off screen.
+
+```text
+Waiting on: John's phone result for the latest Android build (since 2026-11-29; chase 2026-12-06).
+1. Reproduce: godot/tests/shots_phone.tscn -- <out_dir> 1080 2400 tall (see the script for args).
+2. Make the scroll area take the spare height without forcing its full content height.
+3. Re-shoot at 1080x2400, 720x1280 and 1080x1920. Keep the build private (D-2026-11-29-godot-private-for-now).
+```
+
+**Done when:** the 1080x2400 screenshots show no blank band, the dock stays visible, and `npm run check:godot` passes.
