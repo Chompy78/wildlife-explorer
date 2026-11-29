@@ -261,3 +261,23 @@ Waiting on: John's phone result for the latest Android build (since 2026-11-29; 
 ```
 
 **Done when:** the 1080x2400 screenshots show no blank band, the dock stays visible, and `npm run check:godot` passes.
+
+---
+
+## Read the Android crash log over Wireless debugging — TODO
+The Android build crashed a lot on John's Pixel and the real error message has never been read.
+**Effort:** low · **Risk:** low — reading a log; any fix it points to is rated separately.
+
+```text
+Waiting on: John, to turn on Wireless debugging (since 2026-11-29; chase 2026-12-06). The phone must be on
+the same home Wi-Fi as this computer; Tailscale alone is usually not enough.
+1. Phone: Settings > About phone, tap "Build number" 7 times, then Developer options > Wireless debugging on.
+2. "Pair device with pairing code": John gives that address:port and code, plus the address:port on the main
+   Wireless debugging page. Do not record the pairing code in any file.
+3. ~/Android/Sdk/platform-tools/adb pair <ip:pairport> <code>; adb connect <ip:port>.
+4. Install godot/build/android/WildlifeExplorer.apk (adb install -r), adb logcat -c, run the game, reproduce,
+   adb logcat -d and read the crash.
+5. adb disconnect, and remind John to turn Wireless debugging off.
+```
+
+**Done when:** the latest build has been run on the phone with the log being read, and either the crash cause is recorded or no crash occurred.
