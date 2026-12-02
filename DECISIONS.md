@@ -4,6 +4,13 @@
 > **Context → Options → Decision → Why → Status.** Newest at the TOP.
 > `CHANGELOG.md` records *what* changed; this records *why*.
 
+## D-2026-12-02-godot-phone-hardening · Harden the Godot Android build before reading a crash log
+
+**Status:** Active
+
+**Summary:** Static phone fixes shipped without a crash log; the log is still to be read; builds go by Taildrop
+  only. Full record: `decisions/2026/D-2026-12-02-godot-phone-hardening.md`.
+
 ## D-2026-11-29-godot-private-for-now · The Godot version stays private
 
 **Status:** Active

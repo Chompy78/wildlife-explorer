@@ -5,6 +5,7 @@
 > `docs/sessions/WILDLIFE_EXPLORER_SESSION_LOG_2026-07-20.md` and `MILESTONE_5_NOTES.md`, not
 > contemporaneous logging.
 
+- 2026-12-02 fix(godot): safe-area insets capped at 12% so a bad reading can never shrink a screen; blank band on tall screens traced to the test window, not the game; board and decision log updated for private-only Godot and phone hardening
 - 2026-11-29 docs: session log for the Godot and phone-fix work, and the decision that the Godot version stays private for now
 - 2026-11-05 fix(godot): extra room under the last button on mini-game and role screens so it is not clipped; shorter sound button label
 - 2026-11-05 fix(godot): Tutorial Park now has a row of large location buttons above the map (pins could sit below the fold on phones, so tapping a place seemed to do nothing); screens refit if the window size changes; phone-shape screenshot test added (godot/tests/shots_phone.tscn); web save-robustness tests added (306 tests)

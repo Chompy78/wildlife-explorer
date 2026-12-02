@@ -92,3 +92,7 @@ truth: run `npm run godot:data` after changing animals, biomes or facts. Rules a
 (`godot/scripts/game_logic.gd`, `shot_rating.gd`, `mini_logic.gd`), so a rule change must be made in both places.
 Verify with `npm run check:godot` (needs the Godot binary; it is not part of `npm run check`). The Canon and Scope
 boundary apply to the Godot version unchanged.
+
+**Phone testing:** the Godot version is private (`D-2026-11-29-godot-private-for-now`): share builds only by Taildrop, never online.
+Phone hardening is in `D-2026-12-02-godot-phone-hardening`; the Android crash log is still unread (needs Wireless debugging
+pairing from John, adb at `~/Android/Sdk/platform-tools`). Stress test: `godot/tests/monkey.tscn`; phone shots: `godot/tests/shots_phone.tscn`.

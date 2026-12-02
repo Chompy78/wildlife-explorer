@@ -75,6 +75,9 @@ func _apply_safe_area() -> void:
 		var sy := vis.y / win_size.y
 		top = maxf(0.0, safe.position.y) * sy
 		bottom = maxf(0.0, win_size.y - (safe.position.y + safe.size.y)) * sy
+		# a bogus reading must never eat the screen: real cutouts and gesture bars are well under 12%
+		top = minf(top, vis.y * 0.12)
+		bottom = minf(bottom, vis.y * 0.12)
 		if top < 1.0:
 			top = 0.0
 		if bottom < 1.0:

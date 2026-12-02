@@ -233,28 +233,12 @@ Generate 30 Alien Planet photos (6 imaginary animals x 5) and wire them in, same
 
 ---
 
-## Try the Godot web build in a browser and decide where to host it — TODO
-The Godot port has been checked with headless tests and rendered screenshots, but not run as a web build in a browser (it needs HTTPS) or on a touch device.
-**Hosting is on hold:** John does not want it online or public yet (D-2026-11-29-godot-private-for-now).
-**Effort:** medium · **Risk:** medium — hosting choice is the user's call, and the web build is about 85 MB (45 MB data + 39 MB engine).
-
-```text
-1. scripts/build-godot-web.sh, then serve godot/build/web over HTTPS (or http://localhost on the same machine).
-2. Open it on a phone and a desktop: tap through Start, Park (quest), Camper -> a biome, camera, mini games; listen for sound.
-3. Fix anything that looks or feels wrong. Then decide: host beside the web game on GitHub Pages, or keep it as a local build.
-```
-
-**Done when:** the web build has been played on a real device, the user has chosen a hosting option, and `npm run check` and `npm run check:godot` pass.
-
-
----
-
-## Tall phones: blank band under the Godot screens — TODO
-Scroll area in `godot/scripts/screen.gd` does not use the extra height on 1080x2400 screens.
+## Confirm no blank band on a real tall phone — TODO
+The band seen at 1080x2400 was a test artifact (window larger than the virtual display skewed the safe-area maths); safe-area insets are now capped at 12%. Confirm on John's phone.
 **Effort:** medium · **Risk:** low — layout only, but a quick fix pushed the dock off screen.
 
 ```text
-Waiting on: John's phone result for the latest Android build (since 2026-11-29; chase 2026-12-06).
+Looked at 720x1600 shots (fine). Needs a look on the real phone, or the crash log via Wireless debugging.
 1. Reproduce: godot/tests/shots_phone.tscn -- <out_dir> 1080 2400 tall (see the script for args).
 2. Make the scroll area take the spare height without forcing its full content height.
 3. Re-shoot at 1080x2400, 720x1280 and 1080x1920. Keep the build private (D-2026-11-29-godot-private-for-now).
@@ -264,12 +248,12 @@ Waiting on: John's phone result for the latest Android build (since 2026-11-29; 
 
 ---
 
-## Read the Android crash log over Wireless debugging — TODO
+## Read the Android crash log via Wireless debugging — TODO
 The Android build crashed a lot on John's Pixel and the real error message has never been read.
 **Effort:** low · **Risk:** low — reading a log; any fix it points to is rated separately.
 
 ```text
-Waiting on: John, to turn on Wireless debugging (since 2026-11-29; chase 2026-12-06). The phone must be on
+Blocked on John pairing Wireless debugging (since 2026-11-29; chase 2026-12-06). Static fixes shipped 2026-11-05 (D-2026-12-02-godot-phone-hardening) without a log. The phone must be on
 the same home Wi-Fi as this computer; Tailscale alone is usually not enough.
 1. Phone: Settings > About phone, tap "Build number" 7 times, then Developer options > Wireless debugging on.
 2. "Pair device with pairing code": John gives that address:port and code, plus the address:port on the main
@@ -281,3 +265,17 @@ the same home Wi-Fi as this computer; Tailscale alone is usually not enough.
 ```
 
 **Done when:** the latest build has been run on the phone with the log being read, and either the crash cause is recorded or no crash occurred.
+
+---
+
+## Install the Godot Windows/Android builds and report back — TODO
+Latest builds are ready to try privately: `godot/build/android/WildlifeExplorer.apk` and the Windows exe.
+**Effort:** low · **Risk:** low — private testing only, nothing published.
+
+```text
+1. Send both builds to John's devices by Tailscale Taildrop (no public link, D-2026-11-29-godot-private-for-now).
+2. John installs them, plays: Start, Park, Camper -> a biome, camera, mini games, sound; taps, scrolling, no crashes.
+3. John reports what crashed, looked wrong or felt wrong; log each as a task.
+```
+
+**Done when:** John has run both builds and reported back, and any problems are logged on the board.
