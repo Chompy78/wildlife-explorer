@@ -5,6 +5,7 @@
 > `docs/sessions/WILDLIFE_EXPLORER_SESSION_LOG_2026-07-20.md` and `MILESTONE_5_NOTES.md`, not
 > contemporaneous logging.
 
+- 2026-12-06 docs: AGENTS.md gained an "Agent queue" section (what the home-server agent queue suits and what it got wrong; John approved)
 - 2026-12-06 docs: comma added in the README's list of locations (Claude, via the home-server agent queue, job 20261206-134731-958bc503; Codex checked, John approved)
 - 2026-12-02 fix(godot): safe-area insets capped at 12% so a bad reading can never shrink a screen; blank band on tall screens traced to the test window, not the game; board and decision log updated for private-only Godot and phone hardening
 - 2026-11-29 docs: session log for the Godot and phone-fix work, and the decision that the Godot version stays private for now
