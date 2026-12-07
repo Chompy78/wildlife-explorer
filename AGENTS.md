@@ -6,6 +6,13 @@
 > `AI.md` doesn't cover — it does not duplicate or override anything in `AI.md`. `CLAUDE.md` imports
 > this file (`@AGENTS.md`); `.github/copilot-instructions.md` is a stub that points here.
 
+## Ultimate goal
+
+Indie's own wildlife game for kids, ending up as a Godot game. Indie is building it, so help should support Indie's choices, not replace them.
+
+Every task, plan and decision brief is checked against this goal. Work that does not move it is flagged to
+park or drop. Set by John, 7 December 2026.
+
 ## Start here, in order
 1. `AI.md` — project state, Canon, Scope boundary, verification command. **This is still the real
    entry point** — nothing here changes that.
