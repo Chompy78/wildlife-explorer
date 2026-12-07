@@ -4,6 +4,13 @@
 > **Context → Options → Decision → Why → Status.** Newest at the TOP.
 > `CHANGELOG.md` records *what* changed; this records *why*.
 
+## D-2026-12-07-decision-briefs-round-1 · Godot build stays local; write the privacy statement now
+
+**Status:** Active
+
+**Summary:** From AI-written decision briefs, John's answer "all as recommended". Full record:
+  `decisions/2026/D-2026-12-07-decision-briefs-round-1.md`.
+
 ## D-2026-12-02-godot-phone-hardening · Harden the Godot Android build before reading a crash log
 
 **Status:** Active

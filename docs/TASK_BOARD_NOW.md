@@ -32,6 +32,19 @@ add one when that art is generated.
 
 ---
 
+## Write the privacy/data-handling statement — TODO
+**Decided 7 Dec 2026 (D-2026-12-07-decision-briefs-round-1):** write it now. All game state is believed to be browser storage only; confirm there
+are no network calls before saying so. Audience: ages 8 to 14 and families.
+**Effort:** low · **Risk:** low — words only, but they must be true.
+
+```text
+1. Check the web and Godot code for any network call, analytics or cloud save.
+2. Write a short plain statement that no data leaves the device.
+3. Ask John (and Indie) where it goes: in the game, the README, or the Pages site.
+```
+
+**Done when:** the statement is written, checked against the code, and placed where John chose.
+
 ## Mountains art and photo wiring — TODO
 Generate 30 Mountains photos (6 animals x 5) and wire them in so Mountains gets the same collection, reveal and facts as Park, Forest and Lake.
 **Effort:** medium · **Risk:** low — additive: animals already exist and work without photos; only the art counts and the fact lists are added.

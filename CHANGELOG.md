@@ -5,6 +5,7 @@
 > `docs/sessions/WILDLIFE_EXPLORER_SESSION_LOG_2026-07-20.md` and `MILESTONE_5_NOTES.md`, not
 > contemporaneous logging.
 
+- 2026-12-07 docs: decision briefs (`docs/decision-briefs.md`, home-server agent queue); John took both as recommended (`D-2026-12-07-decision-briefs-round-1`): Godot stays a local build, privacy statement promoted to NOW. AGENTS.md gained an "Ultimate goal" section.
 - 2026-12-06 docs: AGENTS.md gained an "Agent queue" section (what the home-server agent queue suits and what it got wrong; John approved)
 - 2026-12-06 docs: comma added in the README's list of locations (Claude, via the home-server agent queue, job 20261206-134731-958bc503; Codex checked, John approved)
 - 2026-12-02 fix(godot): safe-area insets capped at 12% so a bad reading can never shrink a screen; blank band on tall screens traced to the test window, not the game; board and decision log updated for private-only Godot and phone hardening

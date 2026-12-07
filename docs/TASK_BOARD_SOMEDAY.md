@@ -22,14 +22,6 @@
 
 Not urgent, not scheduled, but worth keeping on record so they aren't lost.
 
-- **Privacy/data-handling statement** — all state is currently local-storage only (good, low risk), but
-  given the target audience (ages 8-14, families) a short written statement that no data leaves the
-  device would be worth having, especially before any cloud-save feature is considered.
-  **Note (2026-07-25):** this item's original trigger — "before this is ever made public" — has now fired
-  (GitHub Pages deployment shipped, see `DECISIONS.md`'s `D-2026-07-25-github-pages-deployment`). Not
-  auto-promoted to SOON/actioned without being asked, since a live game page today is exactly the low-risk
-  scenario the trigger anticipated (no data collected, family/friends-only audience), but worth a
-  deliberate call rather than staying buried here indefinitely.
 - **PWA manifest and install icons** — the full Progressive Web App roadmap item, beyond just the
   favicon housekeeping task above.
 - **Localization / i18n** — not mentioned anywhere; only relevant if the game grows beyond English.
@@ -39,6 +31,7 @@ Not urgent, not scheduled, but worth keeping on record so they aren't lost.
 ## Try the Godot web build in a browser and decide where to host it — BLOCKED
 The Godot port has been checked with headless tests and rendered screenshots, but not run as a web build in a browser (it needs HTTPS) or on a touch device.
 **Blocked until John asks:** John does not want it online or public yet (D-2026-11-29-godot-private-for-now).
+**Hosting decided 7 Dec 2026 (D-2026-12-07-decision-briefs-round-1):** keep it a local build. Still open: play it in a browser on a real device.
 **Effort:** medium · **Risk:** medium — hosting choice is the user's call, and the web build is about 85 MB (45 MB data + 39 MB engine).
 
 ```text
