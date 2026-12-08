@@ -43,6 +43,20 @@ are no network calls before saying so. Audience: ages 8 to 14 and families.
 3. Ask John (and Indie) where it goes: in the game, the README, or the Pages site.
 ```
 
+**Progress (unstick sweep, 9 Dec 2026):** steps 1 and 2 done; step 3 is on John's waiting list.
+Code check: `src/` and `index.html` make no network calls (no `fetch`, XHR, WebSocket, beacon, analytics or
+outside fonts or scripts); the only storage is `localStorage` (save in `src/state/saveGame.ts`, mute choice in
+`src/audio/sound.ts`). Godot saves to `user://` (`godot/autoload/save.gd`, `sfx.gd`), has no HTTP code, and
+its Android preset has `permissions/internet=false`. Draft (Indie can change it):
+
+> **Your game stays on your device.** Wildlife Explorer saves your progress, and whether the sound is on,
+> only on the phone, tablet or computer you play on. There are no accounts, no ads and no chat, and the game
+> never sends your progress, answers or in-game photos anywhere. Clearing the browser's data, or deleting the
+> app, deletes your progress.
+>
+> *For grown-ups:* the web version is hosted on GitHub Pages, so GitHub sees an ordinary web visit when the
+> page loads. The game itself makes no network requests.
+
 **Done when:** the statement is written, checked against the code, and placed where John chose.
 
 ## Mountains art and photo wiring — TODO

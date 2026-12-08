@@ -27,3 +27,18 @@ a PR-gated workflow" resolved same-day — the user chose to keep committing str
 see `DECISIONS.md`'s `D-2026-07-30-pr-gate-still-deferred`.
 
 ---
+
+## List what the web version has that the Godot version lacks — TODO
+A short gap list in `docs/godot-gaps.md`, so the move to Godot (the project goal) has a known size. Added by the unstick sweep, 9 Dec 2026.
+**Effort:** low · **Risk:** low — reading and writing a list only; no game code changes.
+
+```text
+1. Walk AI.md's "Implemented" list and src/ (components, data, state) against godot/scripts and godot/data.
+2. For each feature write: in both / web only / Godot only, with the file that shows it.
+3. Note any save-data difference (web schema version 9 vs godot/autoload/save.gd) as Risk: medium.
+4. Do not decide what to port; that is Indie's and John's choice.
+```
+
+**Done when:** `docs/godot-gaps.md` lists every AI.md "Implemented" item with its status, and `npm run check` and `npm run check:godot` still pass.
+
+---

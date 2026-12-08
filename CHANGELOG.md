@@ -5,6 +5,7 @@
 > `docs/sessions/WILDLIFE_EXPLORER_SESSION_LOG_2026-07-20.md` and `MILESTONE_5_NOTES.md`, not
 > contemporaneous logging.
 
+- 2026-12-09 docs: Unstick sweep (Claude Code helper from home-server-setup, John's request 9 Dec): `npm run check` passes (306 tests) and `npm run check:godot` passes (419 checks); privacy statement steps 1-2 done (code checked: no network calls; draft text in the NOW task), its placement put to John; SOON task added to list web features the Godot version lacks.
 - 2026-12-07 docs: decision briefs (`docs/decision-briefs.md`, home-server agent queue); John took both as recommended (`D-2026-12-07-decision-briefs-round-1`): Godot stays a local build, privacy statement promoted to NOW. AGENTS.md gained an "Ultimate goal" section.
 - 2026-12-06 docs: AGENTS.md gained an "Agent queue" section (what the home-server agent queue suits and what it got wrong; John approved)
 - 2026-12-06 docs: comma added in the README's list of locations (Claude, via the home-server agent queue, job 20261206-134731-958bc503; Codex checked, John approved)
