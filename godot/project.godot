@@ -11,9 +11,16 @@ run/max_fps=60
 
 [autoload]
 
+Diag="*res://autoload/diag.gd"
 Data="*res://autoload/data.gd"
 Save="*res://autoload/save.gd"
 Sfx="*res://autoload/sfx.gd"
+
+[debug]
+
+file_logging/enable_file_logging=true
+file_logging/enable_file_logging.mobile=true
+file_logging/max_log_files=3
 
 [display]
 

@@ -51,7 +51,7 @@ Implemented:
   reusing the `HabitatQuiz` modal pattern) drawn from facts the player has already learned, falling back to
   each animal's static fun fact so it's never short of content. Completing it — regardless of score —
   unlocks the "Tutorial Park Ranger" achievement, shown in the Journal (`src/data/achievements.ts`)
-- Save schema version 9 and migration of older saves
+- Save schema version 15 and migration of older saves
 - Keyboard focus handling, responsive styling and reduced-motion support
 - TypeScript, state tests, component tests, production build and encoding audit
 - Deployed to GitHub Pages at `https://chompy78.github.io/wildlife-explorer/` (auto-deploys on push to

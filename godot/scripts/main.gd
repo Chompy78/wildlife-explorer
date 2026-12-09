@@ -9,6 +9,9 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	get_viewport().size_changed.connect(_refit)
 	show_start()
+	if Diag.previous_crash_report != "":
+		add_child(CrashNotice.make(Diag.previous_crash_report))
+		Diag.previous_crash_report = ""
 
 
 func _refit() -> void:
@@ -26,6 +29,7 @@ func _swap(screen: Control, ambient := "") -> void:
 	if old:
 		old.queue_free()
 	Sfx.set_ambient(ambient)
+	Diag.crumb("screen " + String(screen.get_script().get_global_name() if screen.get_script() else screen.name))
 
 
 func go_home() -> void:

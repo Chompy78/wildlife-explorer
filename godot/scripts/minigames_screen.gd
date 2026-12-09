@@ -109,6 +109,7 @@ func _memory() -> void:
 					open.clear()
 				else:
 					st["busy"] = true
+					refresh.call()  # show the second card before the pause
 					var token := _game_token
 					if not is_inside_tree():
 						return
@@ -133,8 +134,8 @@ func _choice(title: String, build_round: Callable, show_emoji: bool) -> void:
 	var score := {"right": 0}
 	var holder := UI.vbox(12)
 	col.add_child(holder)
-	var show: Callable
-	show = func():
+	var show_ref: Array = [Callable()]  # an Array, because a lambda copies plain variables and would see an empty Callable
+	show_ref[0] = func():
 		for c in holder.get_children():
 			c.queue_free()
 		var round: Dictionary = build_round.call()
@@ -158,14 +159,14 @@ func _choice(title: String, build_round: Callable, show_emoji: bool) -> void:
 					for s in ["normal", "hover", "pressed"]:
 						b.add_theme_stylebox_override(s, UI.box(Color("#c8eed2"), 24, Color("#2a7a45"), 3))
 					feedback.text = "✅ Yes! It's the %s. %s" % [round["answer"], round["animal"]["emoji"]]
-					holder.add_child(UI.button("Next", "primary", show))
+					holder.add_child(UI.button("Next", "primary", func(): show_ref[0].call()))
 				else:
 					for s in ["normal", "hover", "pressed"]:
 						b.add_theme_stylebox_override(s, UI.box(Color("#fde9c4"), 24, Color("#d9a23a"), 3))
 					feedback.text = "Not quite - try another one!")
 			holder.add_child(b)
 		holder.add_child(feedback)
-	show.call()
+	show_ref[0].call()
 
 
 # --- Spot the Animal ---------------------------------------------------------------------------------------------------
@@ -175,8 +176,8 @@ func _find() -> void:
 	var holder := UI.vbox(12)
 	col.add_child(holder)
 	var score := {"n": 0}
-	var show: Callable
-	show = func():
+	var show_ref: Array = [Callable()]  # an Array, because a lambda copies plain variables and would see an empty Callable
+	show_ref[0] = func():
 		for c in holder.get_children():
 			c.queue_free()
 		var round := MiniLogic.find_round(12)
@@ -203,12 +204,12 @@ func _find() -> void:
 					score["n"] += 1
 					Sfx.correct()
 					feedback.text = "✅ Found it - the %s!" % animal["name"]
-					holder.add_child(UI.button("Next", "primary", show))
+					holder.add_child(UI.button("Next", "primary", func(): show_ref[0].call()))
 				else:
 					feedback.text = "Not that one - look closer!")
 			grid.add_child(b)
 		holder.add_child(feedback)
-	show.call()
+	show_ref[0].call()
 
 
 # --- Count Them Up -------------------------------------------------------------------------------------------------------
@@ -218,8 +219,8 @@ func _count() -> void:
 	var holder := UI.vbox(12)
 	col.add_child(holder)
 	var score := {"n": 0}
-	var show: Callable
-	show = func():
+	var show_ref: Array = [Callable()]  # an Array, because a lambda copies plain variables and would see an empty Callable
+	show_ref[0] = func():
 		for c in holder.get_children():
 			c.queue_free()
 		var round := MiniLogic.count_round()
@@ -247,13 +248,13 @@ func _count() -> void:
 					score["n"] += 1
 					Sfx.correct()
 					feedback.text = "✅ Yes, %d!" % n
-					holder.add_child(UI.button("Next", "primary", show))
+					holder.add_child(UI.button("Next", "primary", func(): show_ref[0].call()))
 				else:
 					feedback.text = "Not quite - count again!")
 			row.add_child(b)
 		holder.add_child(row)
 		holder.add_child(feedback)
-	show.call()
+	show_ref[0].call()
 
 
 # --- Pattern Parade --------------------------------------------------------------------------------------------------------

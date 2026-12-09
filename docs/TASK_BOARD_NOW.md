@@ -306,3 +306,30 @@ Latest builds are ready to try privately: `godot/build/android/WildlifeExplorer.
 ```
 
 **Done when:** John has run both builds and reported back, and any problems are logged on the board.
+
+---
+
+## Indie reviews the local-AI wording suggestions — TODO
+`docs/reports/2026-12-09-text-review.md`: a local AI read all 478 game texts for ages 8 to 14. Suggestions only; nothing was changed.
+**Effort:** low · **Risk:** low — wording only, and Indie decides each one. (Touches Canon wording: see the "Catch the Butterfly" and "Capture the Lost Puppy" photo tips, which read like taking an animal.)
+
+```text
+1. Indie (with a grown-up) reads the report and accepts or ignores each suggestion.
+2. Accepted changes go in src/data/*.ts, then `npm run godot:data` to refresh godot/data/game_data.json.
+```
+
+**Done when:** each flag is accepted or ignored, and `npm run check` and `npm run check:godot` pass.
+
+---
+
+## Try the Android app's new crash notice — TODO
+Latest APK shows "The app closed unexpectedly last time" with a Copy report button after an unclean exit.
+**Effort:** low · **Risk:** low — private testing only.
+
+```text
+1. Install the APK (sent by Taildrop), play, and let it crash once.
+2. Open the app again: a notice appears. Tap Copy report and paste it to Claude.
+3. Claude reads the clues and fixes the cause.
+```
+
+**Done when:** a pasted report has been read and the cause is recorded, or the app no longer crashes.

@@ -11,6 +11,14 @@
 **Summary:** From AI-written decision briefs, John's answer "all as recommended". Full record:
   `decisions/2026/D-2026-12-07-decision-briefs-round-1.md`.
 
+## D-2026-12-09-godot-self-diagnosing-crashes · Make the Godot Android app report its own crashes
+
+**Status:** Active
+
+**Summary:** The app keeps a "running" flag, screen breadcrumbs and a log, and shows a Copy report notice after an
+  unclean exit, because the phone log cannot be read without John pairing Wireless debugging and this server
+  cannot run an Android emulator. Full record: `decisions/2026/D-2026-12-09-godot-self-diagnosing-crashes.md`.
+
 ## D-2026-12-02-godot-phone-hardening · Harden the Godot Android build before reading a crash log
 
 **Status:** Active

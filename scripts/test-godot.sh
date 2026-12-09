@@ -13,4 +13,13 @@ echo "$out" | grep -qE "[0-9]+ checks, 0 failed" || fail=1
 out="$("$godot" --headless --path "$here/godot" res://tests/smoke.tscn 2>&1 | grep -v '^Godot Engine')"; echo "$out"
 echo "$out" | grep -q "SCRIPT ERROR" && fail=1
 echo "$out" | grep -q "smoke: opened" || fail=1
+out="$("$godot" --headless --path "$here/godot" res://tests/diag_test.tscn 2>&1 | grep -v '^Godot Engine')"; echo "$out"
+echo "$out" | grep -q "SCRIPT ERROR" && fail=1
+echo "$out" | grep -qE "diag: [0-9]+ checks, 0 failed" || fail=1
+out="$("$godot" --headless --path "$here/godot" res://tests/playthrough.tscn 2>&1 | grep -v '^Godot Engine')"; echo "$out"
+echo "$out" | grep -q "SCRIPT ERROR" && fail=1
+echo "$out" | grep -qE "playthrough: [0-9]+ steps, 0 failed" || fail=1
+out="$("$godot" --headless --path "$here/godot" res://tests/nextround.tscn 2>&1 | grep -v '^Godot Engine')"; echo "$out"
+echo "$out" | grep -q "SCRIPT ERROR" && fail=1
+echo "$out" | grep -q "FAIL" && fail=1
 exit $fail
