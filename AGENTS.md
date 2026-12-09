@@ -60,12 +60,9 @@ a milestone explicitly calls for it) is **always** at least Risk: medium — reg
 path or breaking Canon is exactly the kind of thing `npm run check` won't catch.
 
 ## Communication conventions
-Ported from PACT as-is — see `chompy78/PACT`'s `AGENTS.md` for the fully worked rationale if needed;
-summarized here:
-- **Tiered options** (A/A1/A2, B/B1/B2...) when presenting a real decision with distinct paths. State
-  the recommendation upfront with a reason; give every option a one-line reason, not just the winner.
-- **Fix depth** — when a shallow fix and a deeper fix both exist, present both with a tradeoff each,
-  don't silently pick the cheap one.
+Shared standard: this project follows /data/projects/ai-templates/STANDARD.md (loaded globally; options
+lettering, fix depth, wrap-up). Do not copy its rules here. Exceptions: commits go straight to `main`
+with `npm run check` (see Branch model). Project-specific rules:
 - **`AskUserQuestion` tool errors are not answers** — retry once, never substitute a default as if it
   were the user's reply.
 - **Follow-up actions get tagged** Recommended / Not recommended — with a reason, defaulting to
@@ -84,14 +81,6 @@ Claude has no shell, so it cannot run `npm`, tests or the build (it lists that u
   running the project's own checks and adding the CHANGELOG line by hand.
 - Add a line here whenever a queue run gets something wrong in this repo, so the next run reads it.
 
-## Technical Access ≠ Scope
-Any AI session without real technical permission-scoping (i.e. most sessions — Claude Code with enforced
-deny-rules is the exception) should not read or edit files belonging to a different project than this one,
-unless explicitly asked. Checking another project's rules or adding something there on request is fine;
-doing it unprompted isn't. Confirmed via direct testing (28 July 2026, Home AI Server) that a session with
-broad, non-enforced access will cross into another project's files if asked, seeing no rule against it —
-see AI_templates' `D-2026-07-28-technical-access-not-scope`.
-
 ## Log as you go
 - **`CHANGELOG.md`** — *what* changed, one line, newest on top.
 - **`DECISIONS.md`** — *why*, on any architectural/process choice. As of 2026-07-28, `DECISIONS.md` is a
@@ -103,9 +92,9 @@ see AI_templates' `D-2026-07-28-technical-access-not-scope`.
   for the pattern) — match that style, don't switch to PACT's terser format mid-repo.
 - **Graduate:** when a task on `docs/TASK_BOARD_NOW.md`/`_SOON.md`/`_NEXT.md`/`_SOMEDAY.md` is DONE, move it into `CHANGELOG.md` in the same change.
 
-## Multiple sessions — not yet a real scenario
-Solo project today. Revisit if a second contributor starts working here concurrently — see PACT's
-`AGENTS.md` *Multiple sessions* section as the worked example if that happens.
+## Multiple sessions
+Several writers can be active at once: follow STANDARD.md sections 5 and 6 (cross-project access, re-read
+before writing, stage explicit paths, check `git status` first).
 
 ## Per-change checklist
 1. `npm run check` passes (typecheck + tests + build + encoding audit).

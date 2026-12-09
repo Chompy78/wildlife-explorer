@@ -5,6 +5,7 @@
 > `docs/sessions/WILDLIFE_EXPLORER_SESSION_LOG_2026-07-20.md` and `MILESTONE_5_NOTES.md`, not
 > contemporaneous logging.
 
+- 2026-12-09 docs: AGENTS.md trimmed to a pointer at the shared STANDARD.md (removed copied options lettering, fix depth, old Technical Access text, and the "multiple sessions not a real scenario" note, which STANDARD section 6 supersedes); John approved V2 in chat
 - 2026-12-09 test: `src/state/godotParity.test.ts` fails if the Godot save schema version or the exported `game_data.json` (animals, biomes, roles) drifts from the web code, part of `npm run check`
 - 2026-12-09 fix(godot): mini games had a dead "Next" button (a lambda copied an empty Callable) so only the first round ever played in Who Am I?, Spot the Animal, Where Do I Live?, Count Them Up and Day or Night?; Memory Match now shows the second card of a wrong pair before the pause (regression test `godot/tests/nextround.tscn`, fails on the old code)
 - 2026-12-09 feat(godot): the app now records its own crash clues: a "running" flag, breadcrumbs per screen, and file logging; if the last run did not end cleanly, the next start shows "The app closed unexpectedly last time" with a Copy report button (`autoload/diag.gd`, `scripts/crash_notice.gd`, `D-2026-12-09-godot-self-diagnosing-crashes`), so a phone crash can be read without a cable
