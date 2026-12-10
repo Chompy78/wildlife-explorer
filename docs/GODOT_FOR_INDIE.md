@@ -1,7 +1,7 @@
 # Making things in the Godot game: a guide for Indie
 
 This is for you and your grown-up helper. You are building this game, so you decide what goes in. This guide only
-shows how this project works. Anything marked [VERIFY] is something I could not check.
+shows how this project works. The animal steps in section 2 were tried on a spare copy of the project on 10 Dec 2026 (the photo steps in section 3 and the Android build were not tried).
 
 ## The big idea
 
@@ -30,15 +30,17 @@ godot4 --path godot
 
 ## 2. Add a new animal with just an emoji
 
-1. Open `src/data/animals.ts`. Copy a whole animal block (for example the `duck` one) and paste it below.
+1. Open `src/data/animals.ts`. Copy a whole animal block (for example the `loon` one, which lives in a biome) and paste it just under itself.
 2. Change `id` (lowercase, dashes, like `snow-fox`), `name`, `habitat`, `funFact`, `emoji` and the hint.
-3. Open `src/types/Ids.ts` and add the same id to the `AnimalId` list. [VERIFY: this is needed for the web build to compile.]
-4. Open `src/data/biomes.ts` and add the id to one `animalIds` list inside the biome where it lives. Each section currently has two animals.
+3. Open `src/types/Ids.ts` and add the same id to the `AnimalId` list. (Checked: without this, `npx tsc --noEmit` shows "not assignable to type AnimalId" errors.)
+4. Open `src/data/biomes.ts` and add the id to one `animalIds` list inside the biome where it lives. Each section currently has exactly two animals.
 5. Run the data copy: `npm run godot:data`
 6. Run the game (section 1) and visit that biome.
 
 An animal with no photos shows its emoji and gives no photo collecting. That is fine. Ask your helper before adding a
-sixth animal to a section, because some tests count animals [VERIFY].
+third animal to a section. It is allowed, but the tests expect two per section and six per biome, so `npm run check` and
+`npm run check:godot` will say "has 2 animals" failed until your helper changes those tests. (Checked by adding a
+third animal to Mountains / Alpine Meadow.) To keep every check green, swap an animal instead of adding one.
 
 ## 3. Add photos for an animal
 

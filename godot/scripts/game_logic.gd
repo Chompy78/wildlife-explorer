@@ -63,24 +63,24 @@ static func migrate(input) -> Dictionary:
 	save["photographedAnimals"] = _known(p.get("photographedAnimals"), valid_animals)
 	var locs := _known(p.get("discoveredLocations"), PARK_LOCATIONS)
 	save["discoveredLocations"] = locs if not locs.is_empty() else ["Park Entrance"]
-	save["currentLocation"] = p["currentLocation"] if PARK_LOCATIONS.has(p.get("currentLocation")) else "Park Entrance"
+	save["currentLocation"] = p["currentLocation"] if typeof(p.get("currentLocation")) == TYPE_STRING and PARK_LOCATIONS.has(p.get("currentLocation")) else "Park Entrance"
 	for k in ["started", "foundPawprints", "foundToy", "foundPuppy", "completed"]:
-		save["questProgress"]["lostPuppy"][k] = bool(lp.get(k, false))
-	save["rareOwlSpotted"] = bool(p.get("rareOwlSpotted", false))
-	save["whisperGroveDiscovered"] = bool(p.get("whisperGroveDiscovered", false))
-	var unlocked := bool(p.get("wildCamperUnlocked", false))
+		save["questProgress"]["lostPuppy"][k] = _bool(lp.get(k, false))
+	save["rareOwlSpotted"] = _bool(p.get("rareOwlSpotted", false))
+	save["whisperGroveDiscovered"] = _bool(p.get("whisperGroveDiscovered", false))
+	var unlocked: bool = _bool(p.get("wildCamperUnlocked", false))
 	save["wildCamperUnlocked"] = unlocked
-	save["camperVisited"] = unlocked and bool(p.get("camperVisited", false))
-	save["camperIntroductionSeen"] = unlocked and bool(p.get("camperIntroductionSeen", false))
-	save["selectedDestination"] = p["selectedDestination"] if unlocked and valid_destinations.has(p.get("selectedDestination")) else null
+	save["camperVisited"] = unlocked and _bool(p.get("camperVisited", false))
+	save["camperIntroductionSeen"] = unlocked and _bool(p.get("camperIntroductionSeen", false))
+	save["selectedDestination"] = p["selectedDestination"] if unlocked and typeof(p.get("selectedDestination")) == TYPE_STRING and valid_destinations.has(p.get("selectedDestination")) else null
 	var area = p.get("lastPlayArea")
-	save["lastPlayArea"] = area if unlocked and (area == "forest" or area == "camper" or Data.is_biome(str(area))) else "park"
-	save["forestLocation"] = "Fern Trail" if p.get("forestLocation") == "Fern Trail" else "Forest Arrival"
+	save["lastPlayArea"] = area if unlocked and typeof(area) == TYPE_STRING and (area == "forest" or area == "camper" or Data.is_biome(area)) else "park"
+	save["forestLocation"] = "Fern Trail" if str(p.get("forestLocation")) == "Fern Trail" else "Forest Arrival"
 	for b in Data.biomes:
 		var saved = p.get(b["saveKey"])
 		var ok := false
 		for loc in b["locations"]:
-			if loc["name"] == saved:
+			if typeof(saved) == TYPE_STRING and loc["name"] == saved:
 				ok = true
 		save[b["saveKey"]] = saved if ok else b["locations"][0]["name"]
 	save["reportedInvasiveSpecies"] = _known(p.get("reportedInvasiveSpecies"), valid_animals)
@@ -91,10 +91,14 @@ static func migrate(input) -> Dictionary:
 		for id in valid_animals:
 			var c = raw_counts.get(id)
 			if (typeof(c) == TYPE_FLOAT or typeof(c) == TYPE_INT) and c > 0:
-				counts[id] = int(floor(c))
+				counts[id] = int(min(floor(c), 1000000.0))
 	save["photographCounts"] = counts
 	save["achievements"] = _known(p.get("achievements"), Data.achievements.keys())
 	return save
+
+
+static func _bool(v) -> bool:
+	return typeof(v) == TYPE_BOOL and v
 
 
 # --- helpers ---------------------------------------------------------------------------------------------

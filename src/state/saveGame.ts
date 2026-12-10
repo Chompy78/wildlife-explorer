@@ -18,9 +18,9 @@ export const OLD_SAVE_KEYS = [
 ];
 
 export function loadSave(): SaveData {
-  const raw = localStorage.getItem(SAVE_KEY) ?? findOldSave();
-  if (!raw) return createDefaultSave();
   try {
+    const raw = localStorage.getItem(SAVE_KEY) ?? findOldSave();
+    if (!raw) return createDefaultSave();
     return migrateSaveData(JSON.parse(raw));
   } catch {
     return createDefaultSave();
@@ -28,12 +28,15 @@ export function loadSave(): SaveData {
 }
 
 export function saveGame(data: SaveData): void {
-  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  // Storage can be full or disabled (private mode); the game keeps working, it just won't persist.
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch { /* ignore */ }
 }
 
 export function clearSave(): void {
-  localStorage.removeItem(SAVE_KEY);
-  OLD_SAVE_KEYS.forEach((key) => localStorage.removeItem(key));
+  try {
+    localStorage.removeItem(SAVE_KEY);
+    OLD_SAVE_KEYS.forEach((key) => localStorage.removeItem(key));
+  } catch { /* storage unavailable: nothing to clear */ }
 }
 
 function findOldSave(): string | null {

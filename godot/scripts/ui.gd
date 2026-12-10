@@ -26,6 +26,51 @@ const BIOME_BACKGROUNDS := {
 }
 
 
+# --- accessibility ---------------------------------------------------------------------------------------------
+
+## Test hook: set to 0 (off) or 1 (on) to force the answer; -1 asks the browser.
+static var reduced_motion_override := -1
+static var _reduced_motion_cached := -1
+
+
+## True when the player's system asks for less motion (web only; false elsewhere). Every tween, pulse, moving
+## marker or flash must check this and fall back to something calm and still.
+static func reduced_motion() -> bool:
+	if reduced_motion_override >= 0:
+		return reduced_motion_override == 1
+	if _reduced_motion_cached < 0:
+		_reduced_motion_cached = 0
+		if OS.has_feature("web"):
+			var v = JavaScriptBridge.eval("window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches")
+			_reduced_motion_cached = 1 if bool(v) else 0
+	return _reduced_motion_cached == 1
+
+
+## Text a screen reader should say for a label: emoji and symbols removed, line breaks turned into spaces.
+static func spoken(text: String) -> String:
+	var out := ""
+	for i in text.length():
+		var c := text.unicode_at(i)
+		if c >= 0x2190 or c == 0xFE0F or c == 0x200D:
+			continue
+		out += text[i]
+	return " ".join(out.replace("\n", " ").split(" ", false)).strip_edges()
+
+
+## Gives a control a screen-reader name (and optional description). Falls back to the plain text if the name
+## would otherwise be empty (for example an emoji-only button).
+static func set_a11y(c: Control, name: String, desc := "") -> void:
+	c.accessibility_name = name
+	if desc != "":
+		c.accessibility_description = desc
+
+
+## Re-derives a button's screen-reader name from its current text. Call after changing `text` at run time.
+static func refresh_a11y(b: Button, fallback := "") -> void:
+	var n := spoken(b.text)
+	b.accessibility_name = n if n != "" else fallback
+
+
 # --- theme ---------------------------------------------------------------------------------------------------
 
 static func make_theme() -> Theme:
@@ -45,10 +90,15 @@ static func make_theme() -> Theme:
 	return theme
 
 
+static var _bold_cache: Font = null
+
+
 static func bold_font() -> Font:
-	var f := FontFile.new()
-	f.load_dynamic_font("res://fonts/Quicksand-Bold.ttf")
-	return f
+	if _bold_cache == null:
+		var f := FontFile.new()
+		f.load_dynamic_font("res://fonts/Quicksand-Bold.ttf")
+		_bold_cache = f
+	return _bold_cache
 
 
 static func box(bg: Color, radius := 26, border := Color(0, 0, 0, 0), border_w := 0, pad_x := 28, pad_y := 18) -> StyleBoxFlat:
@@ -150,6 +200,7 @@ static func button(text: String, kind := "primary", on_press := Callable()) -> B
 	if kind == "card" or kind == "active" or kind == "gold":
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	refresh_a11y(b)
 	if on_press.is_valid():
 		b.pressed.connect(on_press)
 	return b
@@ -215,6 +266,7 @@ static func rich_button(title: String, desc := "", kind := "card", on_press := C
 	hit.add_theme_stylebox_override("pressed", hover)
 	hit.add_theme_stylebox_override("focus", focus)
 	panel.add_child(hit)
+	set_a11y(hit, spoken(title), spoken(desc))
 	if on_press.is_valid():
 		hit.pressed.connect(on_press)
 	return panel
@@ -297,7 +349,7 @@ static func photo(texture: Texture2D, min_size := Vector2(0, 0)) -> TextureRect:
 static func animal_icon(animal: Dictionary, collected: Array, size := 96) -> Control:
 	var variant := Data.first_collected_variant(animal["id"], collected)
 	if variant > 0:
-		var t := Data.load_photo("%s-%d" % [animal["id"], variant])
+		var t := Data.load_photo("%s-%d" % [animal["id"], variant], 256)
 		if t:
 			var holder := PanelContainer.new()
 			holder.custom_minimum_size = Vector2(size, size)
@@ -353,6 +405,7 @@ static func modal(host: Control, title: String, eyebrow_text := "", on_close := 
 	titles.add_child(heading(title, 44))
 	head.add_child(titles)
 	var close_btn := button("Close", "secondary")
+	set_a11y(close_btn, "Close", "Closes " + title)
 	close_btn.custom_minimum_size = Vector2(150, 76)
 	close_btn.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	head.add_child(close_btn)

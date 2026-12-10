@@ -48,13 +48,16 @@ func _ready() -> void:
 	box.add_child(body)
 	var copy := Button.new()
 	copy.text = "Copy report"
+	copy.accessibility_name = "Copy report"
 	copy.custom_minimum_size = Vector2(0, 76)
 	copy.pressed.connect(func() -> void:
 		DisplayServer.clipboard_set(report)
-		copy.text = "Copied!")
+		copy.text = "Copied!"
+		copy.accessibility_name = "Copied")
 	box.add_child(copy)
 	var cont := Button.new()
 	cont.text = "Continue"
+	cont.accessibility_name = "Continue"
 	cont.custom_minimum_size = Vector2(0, 76)
 	cont.pressed.connect(queue_free)
 	box.add_child(cont)

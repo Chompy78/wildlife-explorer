@@ -1,7 +1,7 @@
 # Web version vs Godot version: gap list
 
-Written 9 Dec 2026 by an AI helper, from reading the code (nothing was run). This is a list, not a plan: what to
-port, and in what order, is Indie's and John's choice. Anything I could not confirm from the files is marked [VERIFY].
+Written 9 Dec 2026 by an AI helper, from reading the code. Checked again 10 Dec against the code, and the Add-an-animal steps were run on a copy. This is a list, not a plan: what to
+port, and in what order, is Indie's and John's choice. Anything still not confirmed is marked [VERIFY].
 
 Key: **Both** = in web and Godot. **Web only** = missing from Godot. **Godot only** = missing from web.
 
@@ -16,18 +16,18 @@ Key: **Both** = in web and Godot. **Web only** = missing from Godot. **Godot onl
 | Location clues | Both | `src/components/LocationClues.tsx`; `park_screen.gd` (clue button) |
 | Rare Owl, Whisper Grove, Wild Camper unlock | Both | `src/state/progressionState.ts`; `godot/scripts/game_logic.gd` |
 | Wild Camper, stations, Photo Wall, Journey Planner | Both | `CamperScreen.tsx`, `PhotoWallSummary.tsx`; `godot/scripts/camper_screen.gd` |
-| Expedition Readiness checklist | Both (smaller) | `ExpeditionReadiness.tsx`; checklist items in `game_logic.gd` [VERIFY depth] |
+| Expedition Readiness card (3-item checklist on the Camper screen) | Web only | `ExpeditionReadiness.tsx`; no matching card in `godot/scripts/camper_screen.gd` (checked: grep for readiness/expedition finds only the Field Desk text). Godot has the Journey Planner instead |
 | Forest and Fern Trail | Both | `ForestScreen.tsx`, `src/state/forestState.ts`; `forest_screen.gd` |
 | 13 other biomes (Lake to Alien Planet) | Both | `src/data/biomes.ts`; one generic `godot/scripts/biome_screen.gd` reading `game_data.json` |
 | Photo camera, shutter, difficulty | Both | `CameraPanel.tsx`; `godot/scripts/camera_panel.gd` |
 | Camera zoom, mood, "Great shot" streaks, golden pulse | Both | `src/data/shotRating.ts`; `godot/scripts/shot_rating.gd`, `focus_track.gd` |
-| Photo quality sharpening | Both [VERIFY Godot] | `src/data/photoQuality.ts`; no `photo_quality` file in Godot, may be inside `camera_panel.gd` or `overlays.gd` |
+| Photo quality sharpening | Both | `src/data/photoQuality.ts`; Godot does it in `overlays.gd` (`show_quality`, `shaders/blur.gdshader`: a miss is blurry, a Great Shot is crisp) |
 | New-photo reveal and "Did you know?" facts | Both | `PhotoReveal.tsx`, `animalFacts.ts`; `godot/scripts/overlays.gd` |
 | Wildlife Journal by biome | Both | `Journal.tsx`; `overlays.gd` |
 | Photo album (grid, locked slots) | Both | `PhotoAlbum.tsx`; `overlays.gd` |
 | Habitat quiz (non-native animals) | Both | `HabitatQuiz.tsx`; `overlays.gd`, `game_logic.gd` |
 | Biome-completion quiz and "Tutorial Park Ranger" | Both | `BiomeQuiz.tsx`, `src/data/achievements.ts`; `overlays.gd`, `autoload/data.gd` |
-| Completion celebration | Both [VERIFY Godot] | `CompletionCelebration.tsx`; probably `overlays.gd` |
+| Completion celebration | Both | `CompletionCelebration.tsx`; `Overlays.celebration` in `overlays.gd`, called from `park_screen.gd` |
 | Mini games (7: memory, who, habitat, time, find, count, pattern) | Both | `src/data/miniGames.ts`, `MiniGames.tsx`; `godot/scripts/mini_logic.gd`, `minigames_screen.gd` |
 | Sound effects | Both | `src/audio/sound.ts`; `godot/autoload/sfx.gd` |
 | Habitat ambient sound and mute | Both | `src/hooks/useAmbient.ts`, `SoundToggle.tsx`; `sfx.gd`, `sound_toggle.gd` |

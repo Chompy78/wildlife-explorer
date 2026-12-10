@@ -109,6 +109,7 @@ func set_dock_badge(key: String, count: int) -> void:
 		return
 	var info: Array = _dock_buttons[key]
 	info[0].text = "%s%s\n%s" % [info[1], " %d" % count if count > 0 else "", info[2]]
+	info[0].accessibility_name = "%s, %d new" % [UI.spoken(info[2]), count] if count > 0 else UI.spoken(info[2])
 
 
 func remove_dock_button(key: String) -> void:

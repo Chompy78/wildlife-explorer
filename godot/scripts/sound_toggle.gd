@@ -7,6 +7,7 @@ func _ready() -> void:
 	var s := UI.button("", "secondary")
 	for state in ["normal", "hover", "pressed", "focus"]:
 		add_theme_stylebox_override(state, s.get_theme_stylebox(state))
+	s.free()
 	add_theme_font_size_override("font_size", 26)
 	add_theme_color_override("font_color", Color("#1f5133"))
 	add_theme_color_override("font_hover_color", Color("#1f5133"))
@@ -19,3 +20,5 @@ func _ready() -> void:
 
 func _refresh() -> void:
 	text = "🔇 Off" if Sfx.muted else "🔊 On"
+	accessibility_name = "Sound"
+	accessibility_description = "Sound is off. Press to turn on." if Sfx.muted else "Sound is on. Press to turn off."

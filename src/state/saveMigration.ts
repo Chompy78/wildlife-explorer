@@ -61,7 +61,7 @@ function migrateBiomeLocations(parsed: Record<string, unknown>): Pick<SaveData, 
 function isRecord(value: unknown): value is Record<string, unknown> { return typeof value === 'object' && value !== null; }
 function withParkEntrance(locations: LocationName[]): LocationName[] { return locations.length ? locations : ['Park Entrance']; }
 function filterKnown<T extends string>(value: unknown, allowed: readonly T[]): T[] {
-  return Array.isArray(value) ? value.filter((item): item is T => typeof item === 'string' && allowed.includes(item as T)) : [];
+  return Array.isArray(value) ? [...new Set(value.filter((item): item is T => typeof item === 'string' && allowed.includes(item as T)))] : [];
 }
 function migratePhotographCounts(value: unknown, allowed: readonly AnimalId[]): Partial<Record<AnimalId, number>> {
   if (!isRecord(value)) return {};

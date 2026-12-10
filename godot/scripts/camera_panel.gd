@@ -40,20 +40,13 @@ const MOODS := {
 func setup(animals: Array, host: Control) -> void:
 	animals_here = animals
 	flash_host = host
-	reduced_motion = _prefers_reduced_motion()
+	reduced_motion = UI.reduced_motion()
 	_start_ms = Time.get_ticks_msec()
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_col = UI.vbox(14)
 	add_child(_col)
 	_build_controls()
 	refresh()
-
-
-static func _prefers_reduced_motion() -> bool:
-	if OS.has_feature("web"):
-		var v = JavaScriptBridge.eval("window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches")
-		return bool(v)
-	return false
 
 
 func _build_controls() -> void:
@@ -108,6 +101,7 @@ func _restyle(b: Button, on: bool) -> void:
 	var s := UI.button("", "gold" if on else "secondary")
 	for state in ["normal", "hover", "pressed"]:
 		b.add_theme_stylebox_override(state, s.get_theme_stylebox(state))
+	s.free()  # the helper button was only a source of styles; free it so taps don't leak nodes
 
 
 func _set_mood(id: String) -> void:

@@ -5,6 +5,10 @@
 > `docs/sessions/WILDLIFE_EXPLORER_SESSION_LOG_2026-07-20.md` and `MILESTONE_5_NOTES.md`, not
 > contemporaneous logging.
 
+- 2026-12-10 fix(godot): reading a damaged save no longer throws (wrongly typed values and huge photo counts are handled in `GameLogic.migrate`); throwaway buttons freed on every camera tap, small animal icons decoded at 256 px, bold font cached (from the crash audit); reduced motion is one shared check (`UI.reduced_motion()`) and buttons, dock and sound toggle carry screen-reader names
+- 2026-12-10 test: new Godot suites `robust_test` (229 checks, corrupt saves, missing images), `a11y_test` (9) and `parity` (4275 checks comparing 1642 web-made cases with the Godot rules; 3 known save-migration differences listed in `docs/reports/2026-12-10-parity-findings.md`)
+- 2026-12-10 fix(web): a disabled or full browser storage no longer crashes load, save or clear; duplicate animal and location ids in old saves are dropped on load (`src/state/saveStorageFailure.test.ts`)
+- 2026-12-10 docs: reports from a helper sweep: Android crash audit, web review (wording like "Catch the Butterfly" left for Indie), robustness and parity findings; gap list and Indie guide [VERIFY] items resolved where possible
 - 2026-12-09 docs: AGENTS.md trimmed to a pointer at the shared STANDARD.md (removed copied options lettering, fix depth, old Technical Access text, and the "multiple sessions not a real scenario" note, which STANDARD section 6 supersedes); John approved V2 in chat
 - 2026-12-09 test: `src/state/godotParity.test.ts` fails if the Godot save schema version or the exported `game_data.json` (animals, biomes, roles) drifts from the web code, part of `npm run check`
 - 2026-12-09 fix(godot): mini games had a dead "Next" button (a lambda copied an empty Callable) so only the first round ever played in Who Am I?, Spot the Animal, Where Do I Live?, Count Them Up and Day or Night?; Memory Match now shows the second card of a wrong pair before the pause (regression test `godot/tests/nextround.tscn`, fails on the old code)
